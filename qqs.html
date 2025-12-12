@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Investigative Student Documentary - Visual Journalism Project</title>
+    <meta name="description" content="A classroom project combining reporting, interviews, and visual storytelling" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- ========================= CSS here ========================= -->
+    <link rel="stylesheet" href="Nova-Template/Nova-Bootstrap5_beta1-1.0.0/assets/css/bootstrap-5.0.0-beta1.min.css" />
+    <link rel="stylesheet" href="Nova-Template/Nova-Bootstrap5_beta1-1.0.0/assets/css/LineIcons.2.0.css"/>
+    <link rel="stylesheet" href="Nova-Template/Nova-Bootstrap5_beta1-1.0.0/assets/css/tiny-slider.css"/>
+    <link rel="stylesheet" href="Nova-Template/Nova-Bootstrap5_beta1-1.0.0/assets/css/animate.css"/>
+    <link rel="stylesheet" href="Nova-Template/Nova-Bootstrap5_beta1-1.0.0/assets/css/lindy-uikit.css"/>
+    
+    <style>
+      :root {
+        --primary-blue: #4a9eff;
+        --primary-gold: #f4c430;
+        --dark-bg: #0a0a0a;
+        --card-bg: #1a1a1a;
+        --text-light: #ffffff;
+        --text-muted: #a0a0a0;
+      }
+      
+      body {
+        background: var(--dark-bg);
+        color: var(--text-light);
+      }
+      
+      .hero-section {
+        background: linear-gradient(135deg, rgba(10, 10, 10, 0.95) 0%, rgba(26, 26, 46, 0.95) 100%);
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 20% 50%, rgba(74, 158, 255, 0.15) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 80%, rgba(244, 196, 48, 0.08) 0%, transparent 50%);
+        animation: pulseGlow 8s infinite ease-in-out;
+      }
+      
+      @keyframes pulseGlow {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+      }
+      
+      .gradient-title {
+        background: linear-gradient(135deg, #ffffff 0%, var(--primary-blue) 50%, var(--primary-gold) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      .video-card {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 2rem;
+        border: 1px solid rgba(74, 158, 255, 0.2);
+        transition: all 0.4s ease;
+        margin-bottom: 2rem;
+      }
+      
+      .video-card:hover {
+        border-color: var(--primary-blue);
+        box-shadow: 0 25px 60px rgba(74, 158, 255, 0.2);
+        transform: translateY(-8px);
+      }
+      
+      .video-wrapper {
+        position: relative;
+        width: 100%;
+        padding-bottom: 56.25%;
+        background: #000;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+      }
+      
+      .video-wrapper iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+      
+      .feature-card {
+        background: linear-gradient(135deg, var(--card-bg) 0%, rgba(26, 26, 46, 0.8) 100%);
+        border-radius: 20px;
+        padding: 2.5rem;
+        border: 1px solid rgba(74, 158, 255, 0.2);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        height: 100%;
+      }
+      
+      .feature-card:hover {
+        border-color: var(--primary-blue);
+        box-shadow: 0 25px 60px rgba(74, 158, 255, 0.2);
+        transform: translateY(-15px) rotateX(5deg);
+      }
+      
+      .section-dark {
+        background: linear-gradient(135deg, #1a1a2e 0%, #0a0a0a 100%);
+      }
+      
+      .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin: 2rem 0;
+      }
+      
+      .photo-card {
+        border-radius: 16px;
+        overflow: hidden;
+        border: 2px solid rgba(74, 158, 255, 0.3);
+        transition: transform 0.3s ease;
+      }
+      
+      .photo-card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 15px 40px rgba(74, 158, 255, 0.3);
+      }
+      
+      .photo-card img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        display: block;
+      }
+      
+      .playlist-item {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(74, 158, 255, 0.02) 100%);
+        border: 1px solid rgba(74, 158, 255, 0.2);
+        border-radius: 16px;
+        padding: 1.5rem;
+        cursor: pointer;
+        transition: all 0.4s ease;
+        margin-bottom: 1rem;
+      }
+      
+      .playlist-item:hover {
+        background: linear-gradient(135deg, rgba(74, 158, 255, 0.15) 0%, rgba(244, 196, 48, 0.05) 100%);
+        border-color: var(--primary-blue);
+        transform: translateX(15px);
+        box-shadow: -10px 10px 40px rgba(74, 158, 255, 0.2);
+      }
+      
+      .btn-primary-custom {
+        background: var(--primary-blue);
+        color: white;
+        border: none;
+        padding: 1rem 2.5rem;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-block;
+      }
+      
+      .btn-primary-custom:hover {
+        background: #3a8eef;
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px rgba(74, 158, 255, 0.4);
+        color: white;
+      }
+      
+      .navbar-area {
+        background: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(74, 158, 255, 0.2);
+      }
+      
+      .footer {
+        background: #0a0a0a;
+        border-top: 1px solid rgba(74, 158, 255, 0.2);
+      }
+      
+      .icon-journalism {
+        font-size: 3rem;
+        color: var(--primary-blue);
+        margin-bottom: 1rem;
+      }
+      
+      .section-title-custom {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        text-align: center;
+      }
+      
+      .section-subtitle-custom {
+        color: var(--text-muted);
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto 3rem;
+        font-size: 1.1rem;
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ========================= preloader start ========================= -->
+    <div class="preloader">
+      <div class="loader">
+        <div class="spinner">
+          <div class="spinner-container">
+            <div class="spinner-rotator">
+              <div class="spinner-left">
+                <div class="spinner-circle"></div>
+              </div>
+              <div class="spinner-right">
+                <div class="spinner-circle"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ========================= preloader end ========================= -->
+
+    <!-- ========================= Hero Section Start ========================= -->
+    <section id="home" class="hero-section-wrapper-5">
+
+      <!-- ========================= Header Start ========================= -->
+      <header class="header header-6">
+        <div class="navbar-area">
+          <div class="container">
+            <div class="row align-items-center">
+              <div class="col-lg-12">
+                <nav class="navbar navbar-expand-lg">
+                  <a class="navbar-brand gradient-title" href="index.html" style="font-size: 1.5rem; font-weight: 700;">
+                    🎬 Documentary Project
+                  </a>
+                  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent6" aria-controls="navbarSupportedContent6" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="toggler-icon"></span>
+                    <span class="toggler-icon"></span>
+                    <span class="toggler-icon"></span>
+                  </button>
+  
+                  <div class="collapse navbar-collapse sub-menu-bar" id="navbarSupportedContent6">
+                    <ul id="nav6" class="navbar-nav ms-auto">
+                      <li class="nav-item">
+                        <a class="page-scroll active" href="#home">🏠 Home</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="page-scroll" href="#presentation">📊 Presentation</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="page-scroll" href="#videos">🎥 Videos</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="page-scroll" href="#about">ℹ️ About</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="page-scroll" href="#bts">🎬 BTS</a>
+                      </li>
+                    </ul>
+                  </div>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+      <!-- ========================= Header End ========================= -->
+
+      <!-- ========================= Hero Start ========================= -->
+      <div class="hero-section hero-style-5">
+        <div class="container">
+          <div class="row align-items-center" style="min-height: 90vh;">
+            <div class="col-lg-6">
+              <div class="hero-content-wrapper">
+                <h1 class="mb-30 wow fadeInUp gradient-title" data-wow-delay=".2s" style="font-size: 3rem;">Investigative Student Documentary</h1>
+                <p class="mb-30 wow fadeInUp" data-wow-delay=".4s" style="color: var(--text-muted); font-size: 1.2rem;">A classroom project that blends reporting, interviews, and visual storytelling to explore a timely topic with rigor and empathy.</p>
+                <div class="wow fadeInUp" data-wow-delay=".6s">
+                  <a href="#presentation" class="btn-primary-custom" style="margin-right: 1rem;">📋 View Presentation</a>
+                  <a href="#videos" class="btn-primary-custom" style="background: transparent; border: 2px solid var(--primary-blue);">▶️ Watch Videos</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="hero-image wow fadeInUp text-center" data-wow-delay=".5s">
+                <div style="font-size: 15rem; opacity: 0.1; animation: float 6s infinite ease-in-out;">📹</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ========================= Hero End ========================= -->
+
+    </section>
+    <!-- ========================= Hero Section End ========================= -->
+
+    <!-- ========================= Presentation Section Start ========================= -->
+    <section id="presentation" class="feature-section feature-style-5" style="padding: 100px 0; background: var(--dark-bg);">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12">
+            <div class="text-center mb-60">
+              <h2 class="section-title-custom gradient-title wow fadeInUp" data-wow-delay=".2s">📊 Project Presentation</h2>
+              <p class="section-subtitle-custom wow fadeInUp" data-wow-delay=".4s">A comprehensive overview of our investigative documentary project</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <!-- Slide 1: Title -->
+          <div class="col-lg-12 mb-4">
+            <div class="feature-card wow fadeInUp" data-wow-delay=".2s">
+              <div class="icon-journalism">🎬</div>
+              <h3 class="gradient-title mb-3" style="font-size: 2rem;">Investigative Student Documentary</h3>
+              <h5 style="color: var(--text-light); margin-bottom: 1rem;">A modern classroom project in visual journalism</h5>
+              <p style="color: var(--text-muted);">This presentation outlines the vision, process, and impact of our student-led documentary. It is designed for teachers, students, and community partners who value rigorous, ethical storytelling.</p>
+            </div>
+          </div>
+
+          <!-- Slide 2: Student Information -->
+          <div class="col-lg-12 mb-4">
+            <div class="feature-card wow fadeInUp" data-wow-delay=".3s">
+              <div class="icon-journalism">👥</div>
+              <h3 class="gradient-title mb-3" style="font-size: 2rem;">Who is behind the camera</h3>
+              <p style="color: var(--text-muted); margin-bottom: 2rem;">Led by a dedicated student team, this project combines research, interviews, and on‑location filming. The team worked across pre‑production planning, field reporting, and post‑production editing to craft a clear, balanced narrative.</p>
+              
+              <div class="photo-grid">
+                <div class="photo-card">
+                  <img src="https://flamesimagestorage.blob.core.windows.net/files/62d1170e-908e-4d1f-83c8-c4a797e2be13_1765565044611_prj_h4vabzmk/7b2c5b64-89ce-4b40-b96e-90248fba1cb5-WhatsApp_Image_2025-12-12___19.11.48_851e25a7.jpg" alt="Student Team Member 1">
+                </div>
+                <div class="photo-card">
+                  <img src="https://flamesimagestorage.blob.core.windows.net/files/6ffc3152-687b-4962-8e3c-5d0a3edb5477_1765565044611_prj_h4vabzmk/9d294df0-f11b-474d-a816-52e7ecccaf87-WhatsApp_Image_2025-12-12___19.11.57_3be12b0b.jpg" alt="Student Team Member 2">
+                </div>
+              </div>
+
+              <div class="row mt-4">
+                <div class="col-md-3">
+                  <p style="color: var(--text-muted);"><i class="lni lni-checkmark-circle" style="color: var(--primary-blue);"></i> <strong>Role:</strong> Reporting & Production</p>
+                </div>
+                <div class="col-md-3">
+                  <p style="color: var(--text-muted);"><i class="lni lni-checkmark-circle" style="color: var(--primary-blue);"></i> <strong>Skills:</strong> Research, Filming, Editing</p>
+                </div>
+                <div class="col-md-3">
+                  <p style="color: var(--text-muted);"><i class="lni lni-checkmark-circle" style="color: var(--primary-blue);"></i> <strong>Tools:</strong> Camera, Audio, Docs</p>
+                </div>
+                <div class="col-md-3">
+                  <p style="color: var(--text-muted);"><i class="lni lni-checkmark-circle" style="color: var(--primary-blue);"></i> <strong>Mentors:</strong> Faculty Advisors</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3: Project Summary -->
+          <div class="col-lg-6 mb-4">
+            <div class="feature-card wow fadeInUp" data-wow-delay=".4s">
+              <div class="icon-journalism">📝</div>
+              <h3 class="gradient-title mb-3" style="font-size: 1.8rem;">Project Summary</h3>
+              <p style="color: var(--text-muted);">The documentary assembles verified sources, first‑hand testimony, and contextual data to illuminate the topic with accuracy and empathy. It demonstrates responsible journalism practices suitable for classroom learning and public understanding.</p>
+              <p style="color: var(--text-muted);">The work is designed for classroom discussion, enabling students to analyze sources, compare perspectives, and reflect on the ethics of reporting.</p>
+            </div>
+          </div>
+
+          <!-- Slide 4: Features, Goals, Next Steps -->
+          <div class="col-lg-6 mb-4">
+            <div class="feature-card wow fadeInUp" data-wow-delay=".5s">
+              <div class="icon-journalism">🎯</div>
+              <h3 class="gradient-title mb-3" style="font-size: 1.8rem;">Features / Goals / Next Steps</h3>
+              
+              <h5 style="color: var(--primary-blue); margin-top: 1.5rem;">Features</h5>
+              <ul style="color: var(--text-muted);">
+                <li>Cinematic visual style</li>
+                <li>Interview‑driven narrative with data points</li>
+                <li>Accessible, responsive web experience</li>
+              </ul>
+
+              <h5 style="color: var(--primary-blue); margin-top: 1.5rem;">Goals</h5>
+              <ul style="color: var(--text-muted);">
+                <li>Strengthen media literacy</li>
+                <li>Engage classmates/teachers/community</li>
+                <li>Create a repeatable template for future cohorts</li>
+              </ul>
+
+              <h5 style="color: var(--primary-blue); margin-top: 1.5rem;">Next Steps</h5>
+              <ul style="color: var(--text-muted);">
+                <li>Collect more interviews</li>
+                <li>Publish a written companion article with citations</li>
+                <li>Host a classroom Q&A and gather feedback</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- ========================= Presentation Section End ========================= -->
+
+    <!-- ========================= Videos Section Start ========================= -->
+    <section id="videos" class="section-dark" style="padding: 100px 0;">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12">
+            <div class="text-center mb-60">
+              <h2 class="section-title-custom gradient-title wow fadeInUp" data-wow-delay=".2s">🎥 Documentary Videos</h2>
+              <p class="section-subtitle-custom wow fadeInUp" data-wow-delay=".4s">Watch our complete investigation sequence</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Video -->
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="video-card wow fadeInUp" data-wow-delay=".3s">
+              <h3 style="color: var(--primary-blue); margin-bottom: 1rem;"><i class="lni lni-video"></i> Main Documentary Film</h3>
+              <p style="color: var(--text-muted); margin-bottom: 1.5rem;">The core investigation exploring the central questions and themes of our project.</p>
+              <div class="video-wrapper">
+                <iframe src="https://streamable.com/e/8r5oc5?autoplay=0" frameborder="0" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Additional Videos Playlist -->
+        <div class="row mt-5">
+          <div class="col-12">
+            <h3 class="text-center gradient-title mb-4" style="font-size: 2rem;">📹 Additional Segments</h3>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-12 mb-4">
+            <div class="video-card wow fadeInUp" data-wow-delay=".3s">
+              <h3 style="color: var(--primary-blue); margin-bottom: 1rem;"><i class="lni lni-video"></i> Part 1: Interview Cut</h3>
+              <p style="color: var(--text-muted); margin-bottom: 1.5rem;">In-depth interviews with key sources and experts discussing the core issues.</p>
+              <div class="video-wrapper">
+                <iframe src="https://drive.google.com/file/d/1CF0pFOi6dhOgST_pMNjKB4cJGGejqcEz/preview" frameborder="0" allowfullscreen allow="autoplay"></iframe>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-12 mb-4">
+            <div class="video-card wow fadeInUp" data-wow-delay=".4s">
+              <h3 style="color: var(--primary-blue); margin-bottom: 1rem;"><i class="lni lni-video"></i> Part 2: Field Report Segment</h3>
+              <p style="color: var(--text-muted); margin-bottom: 1.5rem;">On-location reporting capturing real-world context and visual storytelling.</p>
+              <div class="video-wrapper">
+                <iframe src="https://drive.google.com/file/d/13Tl9XGUDx6v8XLTsYPktEs6_f7DNWTnH/preview" frameborder="0" allowfullscreen allow="autoplay"></iframe>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-12 mb-4">
+            <div class="video-card wow fadeInUp" data-wow-delay=".5s">
+              <h3 style="color: var(--primary-blue); margin-bottom: 1rem;"><i class="lni lni-video"></i> Part 3: Classroom Reflection</h3>
+              <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Student perspectives on the research process and lessons learned.</p>
+              <div class="video-wrapper">
+                <iframe src="https://drive.google.com/file/d/1Bd-YbvpXoo-K5CmBJqfouc-wzdn4k8VN/preview" frameborder="0" allowfullscreen allow="autoplay"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
+      </div>
+    </section>
+    <!-- ========================= Videos Section End ========================= -->
+
+    <!-- ========================= About Section Start ========================= -->
+    <section id="about" style="padding: 100px 0; background: var(--dark-bg);">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12">
+            <div class="text-center mb-60">
+              <h2 class="section-title-custom gradient-title wow fadeInUp" data-wow-delay=".2s">ℹ️ About the Project</h2>
+              <p class="section-subtitle-custom wow fadeInUp" data-wow-delay=".4s">Understanding our approach and objectives</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-4 mb-4">
+            <div class="feature-card wow fadeInUp" data-wow-delay=".3s">
+              <div class="icon-journalism">📋</div>
+              <h3 class="gradient-title mb-3">Project Description</h3>
+              <p style="color: var(--text-muted);">The film presents verified voices and contextual data to explain the issue clearly. It teaches research discipline, ethical interviewing, and measured storytelling.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 mb-4">
+            <div class="feature-card wow fadeInUp" data-wow-delay=".4s">
+              <div class="icon-journalism">🎓</div>
+              <h3 class="gradient-title mb-3">Learning Outcomes</h3>
+              <p style="color: var(--text-muted);">Students practice source evaluation, note‑taking, and editing. The project encourages collaboration and respectful debate grounded in evidence.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 mb-4">
+            <div class="feature-card wow fadeInUp" data-wow-delay=".5s">
+              <div class="icon-journalism">▶️</div>
+              <h3 class="gradient-title mb-3">Access the Video</h3>
+              <p style="color: var(--text-muted);">Watch the documentary online and share feedback with the team. All videos are embedded above for easy viewing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ========================= About Section End ========================= -->
+
+    <!-- ========================= Behind the Scenes Section Start ========================= -->
+    <section id="bts" class="section-dark" style="padding: 100px 0;">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12">
+            <div class="text-center mb-60">
+              <h2 class="section-title-custom gradient-title wow fadeInUp" data-wow-delay=".2s">🎬 Behind the Scenes</h2>
+              <p class="section-subtitle-custom wow fadeInUp" data-wow-delay=".4s">Explore the process and collaboration that brought this project to life</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- BTS Video -->
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="video-card wow fadeInUp" data-wow-delay=".3s">
+              <h3 style="color: var(--primary-blue); margin-bottom: 1rem;"><i class="lni lni-camera"></i> Behind the Scenes: Production Process</h3>
+              <p style="color: var(--text-muted); margin-bottom: 1.5rem;">See how the team worked together to capture, edit, and refine the documentary.</p>
+              <div class="video-wrapper">
+                <iframe src="https://streamable.com/e/dh1kus?autoplay=0" frameborder="0" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Production Notes -->
+        <div class="row mt-5">
+          <div class="col-lg-12">
+            <div class="feature-card wow fadeInUp" data-wow-delay=".4s">
+              <h3 class="gradient-title mb-3" style="font-size: 2rem;">📝 Production Notes</h3>
+              <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Our team spent months researching, interviewing, and filming to create this comprehensive documentary. The process involved:</p>
+              <div class="row">
+                <div class="col-md-6">
+                  <ul style="color: var(--text-muted);">
+                    <li><i class="lni lni-checkmark-circle" style="color: var(--primary-blue);"></i> Extensive background research and source verification</li>
+                    <li><i class="lni lni-checkmark-circle" style="color: var(--primary-blue);"></i> Careful planning of interview questions and filming locations</li>
+                    <li><i class="lni lni-checkmark-circle" style="color: var(--primary-blue);"></i> Collaborative editing sessions to refine the narrative</li>
+                  </ul>
+                </div>
+                <div class="col-md-6">
+                  <ul style="color: var(--text-muted);">
+                    <li><i class="lni lni-checkmark-circle" style="color: var(--primary-blue);"></i> Multiple review cycles with faculty advisors</li>
+                    <li><i class="lni lni-checkmark-circle" style="color: var(--primary-blue);"></i> Technical refinement of audio, video, and color grading</li>
+                    <li><i class="lni lni-checkmark-circle" style="color: var(--primary-blue);"></i> Dedication, teamwork, and continuous learning</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BTS Photos -->
+        <div class="row mt-4">
+          <div class="col-lg-12">
+            <div class="photo-grid wow fadeInUp" data-wow-delay=".5s">
+              <div class="photo-card">
+                <img src="https://flamesimagestorage.blob.core.windows.net/files/62d1170e-908e-4d1f-83c8-c4a797e2be13_1765565044611_prj_h4vabzmk/7b2c5b64-89ce-4b40-b96e-90248fba1cb5-WhatsApp_Image_2025-12-12___19.11.48_851e25a7.jpg" alt="Production Photo 1">
+              </div>
+              <div class="photo-card">
+                <img src="https://flamesimagestorage.blob.core.windows.net/files/6ffc3152-687b-4962-8e3c-5d0a3edb5477_1765565044611_prj_h4vabzmk/9d294df0-f11b-474d-a816-52e7ecccaf87-WhatsApp_Image_2025-12-12___19.11.57_3be12b0b.jpg" alt="Production Photo 2">
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- ========================= Behind the Scenes Section End ========================= -->
+
+    <!-- ========================= Footer Start ========================= -->
+    <footer class="footer footer-style-4">
+      <div class="container">
+        <div class="widget-wrapper" style="padding: 60px 0 30px;">
+          <div class="row">
+            <div class="col-xl-4 col-lg-4 col-md-6">
+              <div class="footer-widget wow fadeInUp" data-wow-delay=".2s">
+                <div class="logo mb-3">
+                  <h4 class="gradient-title">🎬 Documentary Project</h4>
+                </div>
+                <p style="color: var(--text-muted);">A classroom journalism project combining research, interviews, and visual storytelling to explore important topics with rigor and empathy.</p>
+              </div>
+            </div>
+            <div class="col-xl-2 offset-xl-1 col-lg-2 col-md-6 col-sm-6">
+              <div class="footer-widget wow fadeInUp" data-wow-delay=".3s">
+                <h6 style="color: var(--text-light);">Quick Links</h6>
+                <ul class="links">
+                  <li> <a href="#home" style="color: var(--text-muted);">Home</a> </li>
+                  <li> <a href="#presentation" style="color: var(--text-muted);">Presentation</a> </li>
+                  <li> <a href="#videos" style="color: var(--text-muted);">Videos</a> </li>
+                  <li> <a href="#about" style="color: var(--text-muted);">About</a> </li>
+                  <li> <a href="#bts" style="color: var(--text-muted);">Behind the Scenes</a> </li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-xl-2 col-lg-3 col-md-6 col-sm-6">
+              <div class="footer-widget wow fadeInUp" data-wow-delay=".4s">
+                <h6 style="color: var(--text-light);">Project Info</h6>
+                <ul class="links">
+                  <li> <a href="#0" style="color: var(--text-muted);">Student Team</a> </li>
+                  <li> <a href="#0" style="color: var(--text-muted);">Faculty Advisors</a> </li>
+                  <li> <a href="#0" style="color: var(--text-muted);">Methodology</a> </li>
+                  <li> <a href="#0" style="color: var(--text-muted);">Resources</a> </li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-xl-3 col-lg-3 col-md-6">
+              <div class="footer-widget wow fadeInUp" data-wow-delay=".5s">
+                <h6 style="color: var(--text-light);">Contact</h6>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">For inquiries about this documentary project, please reach out to our faculty advisor or student team.</p>
+                <p style="color: var(--text-muted);"><i class="lni lni-envelope"></i> documentary@school.edu</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="copyright-wrapper wow fadeInUp" data-wow-delay=".2s" style="text-align: center; padding: 20px 0; border-top: 1px solid rgba(74, 158, 255, 0.2);">
+          <p style="color: var(--text-muted);">&copy; 2025 Investigative Student Documentary. A classroom journalism project.</p>
+        </div>
+      </div>
+    </footer>
+    <!-- ========================= Footer End ========================= -->
+
+    <!-- ========================= Scroll to Top ========================= -->
+    <a href="#" class="scroll-top"> <i class="lni lni-chevron-up"></i> </a>
+
+    <!-- ========================= JS here ========================= -->
+    <script src="Nova-Template/Nova-Bootstrap5_beta1-1.0.0/assets/js/bootstrap-5.0.0-beta1.min.js"></script>
+    <script src="Nova-Template/Nova-Bootstrap5_beta1-1.0.0/assets/js/tiny-slider.js"></script>
+    <script src="Nova-Template/Nova-Bootstrap5_beta1-1.0.0/assets/js/wow.min.js"></script>
+    <script src="Nova-Template/Nova-Bootstrap5_beta1-1.0.0/assets/js/main.js"></script>
+    
+    <script>
+      // Smooth scroll for navigation
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+
+      // Float animation
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes float {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-20px); }
+        }
+      `;
+      document.head.appendChild(style);
+    </script>
+  </body>
+</html>
+
